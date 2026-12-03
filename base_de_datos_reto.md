@@ -13,7 +13,8 @@ Fecha de entrega original: 4 de noviembre de 2026 | Actualización final: 3 de d
 
 ## 1. Diagrama Entidad-Relación (E-R) completo
 
-![Diagrama Entidad-Relación de la base de datos reto_iot](img/diagrama_er.png)
+<img width="1376" height="768" alt="diagrama_er" src="https://github.com/user-attachments/assets/8a296f49-0c47-4618-b274-68274d09ab99" />
+
 
 > Notación (mín,máx): junto a cada entidad indica cuántas veces participa una ocurrencia suya en la relación. (0,N) = cero o muchas · (1,1) = exactamente una. PK subrayada. Las llaves foráneas no se dibujan: salen de las relaciones.
 
@@ -163,22 +164,22 @@ Se listan los dispositivos asociados a cada usuario, con su código, nombre y or
 Capturas de la pestaña *Estructura* de phpMyAdmin de cada tabla de la base `reto_iot` (las seis tablas definitivas: `usuario`, `dispositivo`, `sensor_temperatura`, `sensor_pulso_spo2`, `sensor_movimiento` y `alarma`).
 
 ### `alarma`
-![Estructura de la tabla alarma](img/estructura_alarma.png)
+<img width="2048" height="1316" alt="estructura_alarma" src="https://github.com/user-attachments/assets/cba581e4-2238-41de-9766-5461db03d93e" />
 
 ### `dispositivo`
-![Estructura de la tabla dispositivo](img/estructura_dispositivo.png)
+<img width="2048" height="1073" alt="estructura_dispositivo" src="https://github.com/user-attachments/assets/8e1c072e-0fa0-4d4e-8391-5228dfcf7bd6" />
 
 ### `sensor_movimiento`
-![Estructura de la tabla sensor_movimiento](img/estructura_sensor_movimiento.png)
+<img width="2000" height="1060" alt="estructura_sensor_movimiento" src="https://github.com/user-attachments/assets/509d39b2-b172-4870-aa30-36e2b13238a4" />
 
 ### `sensor_pulso_spo2`
-![Estructura de la tabla sensor_pulso_spo2](img/estructura_sensor_pulso_spo2.png)
+<img width="1972" height="1099" alt="estructura_sensor_pulso_spo2" src="https://github.com/user-attachments/assets/2ebaf770-5224-403f-89f0-2e08c20399d3" />
 
 ### `sensor_temperatura`
-![Estructura de la tabla sensor_temperatura](img/estructura_sensor_temperatura.png)
+<img width="2048" height="949" alt="estructura_sensor_temperatura" src="https://github.com/user-attachments/assets/f1a7c94a-f5c9-46a7-aaf3-023e0cf5f820" />
 
 ### `usuario`
-![Estructura de la tabla usuario](img/estructura_usuario.png)
+<img width="1965" height="911" alt="estructura_usuario" src="https://github.com/user-attachments/assets/31af7a95-79d9-4e32-8a44-16dc1b9fadc0" />
 
 ---
 
@@ -186,4 +187,5 @@ Capturas de la pestaña *Estructura* de phpMyAdmin de cada tabla de la base `ret
 
 Captura del Diseñador de phpMyAdmin de la base `reto_iot` (esquema depurado con seis tablas y cinco relaciones de llave foránea, tras eliminar tablas heredadas duplicadas).
 
-![Diseñador de phpMyAdmin con las relaciones de reto_iot](img/relaciones_disenador.png)
+<img width="1415" height="1190" alt="relaciones_disenador" src="https://github.com/user-attachments/assets/c68f8c80-78c0-45c0-9ab7-4e330db7d79e" />
+
