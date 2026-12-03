@@ -12,9 +12,9 @@ const char* WIFI_SSID = "Tec-IoT";
 const char* WIFI_PASS = "spotless.magnetic.bridge";
 
 // ==========================================
-// 2. CONFIGURACIÓN DE TU SERVIDOR XAMPP (TEC)
+// 2. CONFIGURACIÓN DEL  SERVIDOR XAMPP (TEC)
 // ==========================================
-// IMPORTANTE MAÑANA: corre `ipconfig` en tu laptop y actualiza esta IP si cambió
+
 const char* SERVER_URL = "http://10.48.78.251/reto_iot/recibir.php";
 const char* DEVICE_CODE = "ESP32-REAL-001";
 const int DEVICE_ID = 4;
