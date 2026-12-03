@@ -7,8 +7,8 @@ require_once "conexion.php";
 // ==========================================
 $TELEGRAM_TOKEN = "9022545201:AAEnKwjyt5gbRs0jEXheRshRreqQcxrGbD8";
 $TELEGRAM_CHATS = [
-    "7636799644", // Tu Chat ID
-    "6331190283"  // Chat ID de Emilio
+    "7636799644", 
+    "6331190283"  
 ];
 
 function notificarTelegram($token, $chatIds, $mensaje) {
