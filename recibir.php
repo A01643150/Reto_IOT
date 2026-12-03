@@ -3,7 +3,7 @@ header("Content-Type: application/json; charset=UTF-8");
 require_once "conexion.php";
 
 // ==========================================
-// CONFIGURACIÓN DE TELEGRAM (TÚ + EMILIO)
+
 // ==========================================
 $TELEGRAM_TOKEN = "9022545201:AAEnKwjyt5gbRs0jEXheRshRreqQcxrGbD8";
 $TELEGRAM_CHATS = [
