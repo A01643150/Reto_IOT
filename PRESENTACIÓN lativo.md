@@ -15,13 +15,15 @@
 
 ## Diapositiva 1 — Portada
 
-![Diapositiva 1](img/presentacion/diapositiva_01.png)
+<img width="1600" height="900" alt="diapositiva_01" src="https://github.com/user-attachments/assets/f9c7e5b6-6aab-480f-8739-47f0fe6b84af" />
+
 
 ---
 
 ## Diapositiva 2 — Problema y propuesta
 
-![Diapositiva 2](img/presentacion/diapositiva_02.png)
+<img width="1600" height="900" alt="diapositiva_02" src="https://github.com/user-attachments/assets/0cda22e3-70b8-44cc-826f-c1129447f939" />
+
 
 Las lecturas de los sensores necesitan una interfaz clara para observar cambios y consultar su historial.
 
@@ -35,7 +37,8 @@ Nuestro prototipo integra adquisición, almacenamiento y visualización en un **
 
 ## Diapositiva 3 — Diagrama ER y tablas de relaciones
 
-![Diapositiva 3](img/presentacion/diapositiva_03.png)
+<img width="1600" height="900" alt="diapositiva_03" src="https://github.com/user-attachments/assets/bd910a37-875d-499b-9aa9-fe0959d1bf23" />
+
 
 Diagrama Entidad-Relación y diseñador de relaciones de phpMyAdmin de la base `reto_iot`. El detalle completo está en [`base_de_datos_reto.md`](base_de_datos_reto.md).
 
@@ -43,7 +46,8 @@ Diagrama Entidad-Relación y diseñador de relaciones de phpMyAdmin de la base `
 
 ## Diapositiva 4 — Arquitectura del sistema
 
-![Diapositiva 4](img/presentacion/diapositiva_04.png)
+<img width="1600" height="900" alt="diapositiva_04" src="https://github.com/user-attachments/assets/6b4bdaf4-79e3-42d4-b9c5-3ff30c61ba5a" />
+
 
 El ESP32 obtiene las lecturas, las envía al servidor y el dashboard consulta los registros almacenados.
 
@@ -68,7 +72,8 @@ MPU6050 (sensor de movimiento) ┘                                   │
 
 ## Diapositiva 5 — Demostración en vivo
 
-![Diapositiva 5](img/presentacion/diapositiva_05.png)
+<img width="1600" height="900" alt="diapositiva_05" src="https://github.com/user-attachments/assets/f05c04d0-a85c-4ae9-995f-bc7e4c2f2374" />
+
 
 **En tres pasos:** 1. Medición real → 2. Nuevo registro → 3. Actualización del dashboard.
 
@@ -85,7 +90,8 @@ MPU6050 (sensor de movimiento) ┘                                   │
 
 ## Diapositiva 6 — Alarmas y funcionamiento del prototipo
 
-![Diapositiva 6](img/presentacion/diapositiva_06.png)
+<img width="1600" height="900" alt="diapositiva_06" src="https://github.com/user-attachments/assets/35d723fe-5591-47a5-923b-5b1589713756" />
+
 
 **Evento de alarma · Notificación recibida · Prototipo ensamblado**
 
@@ -100,7 +106,8 @@ MPU6050 (sensor de movimiento) ┘                                   │
 
 ## Diapositiva 7 — Aprendizajes y mejoras
 
-![Diapositiva 7](img/presentacion/diapositiva_07.png)
+<img width="1600" height="900" alt="diapositiva_07" src="https://github.com/user-attachments/assets/33845900-398c-45d1-a899-c6dd264ff8f5" />
+
 
 Aprendimos a integrar sensores, comunicación, base de datos e interfaz en un mismo sistema.
 
