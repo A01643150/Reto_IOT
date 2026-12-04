@@ -17,7 +17,8 @@ Prototipo físico portable ensamblado, diseño 3D y documentación electrónica 
 
 En esta fase final integramos y demostramos el funcionamiento de punta a punta de nuestro prototipo wearable IoT. Dando continuidad directa a la arquitectura aprobada y validada en la Etapa 3, conservamos la comunicación directa por Wi-Fi mediante peticiones HTTP POST desde el ESP32 hacia nuestro servidor local XAMPP (`recibir.php`), en lugar de utilizar un broker MQTT externo. De esta forma garantizamos confirmación síncrona de guardado (HTTP 200 OK) en cada paquete, trazabilidad con precisión de microsegundos en MariaDB (`reto_iot`), visualización continua en nuestro dashboard local (`dashboard.php?disp=4`) y disparo de notificaciones remotas mediante la API de Telegram.
 
-![Figura 1. Arquitectura del pipeline completo](img/etapa4/fig01_arquitectura_pipeline.png)
+<img width="2047" height="977" alt="fig01_arquitectura_pipeline" src="https://github.com/user-attachments/assets/35d6a9c4-62a4-418c-85bb-4347f76cc58f" />
+
 
 *Figura 1. Arquitectura del pipeline completo implementado por el Equipo 07: sensores I2C, ESP32, transporte Wi-Fi HTTP POST, backend PHP/XAMPP, base de datos MariaDB, dashboard web HMI y alertas por Telegram.*
 
@@ -36,7 +37,8 @@ En esta fase final integramos y demostramos el funcionamiento de punta a punta d
 
 En la Figura 2 mostramos la ejecución real del ESP32 conectado a 115200 baudios (sketch `Codigo_final_escuela.ino`) enviando tramas JSON consecutivas cada 3 segundos con el dedo apoyado sobre el MAX30102 (frecuencia cardíaca entre 65 y 82 lpm, SpO₂ entre 95 % y 100 % y temperatura interna entre 36.4 °C y 37.0 °C), así como los ciclos iniciales con pulso en 0 antes de estabilizar el contacto del dedo, recibiendo la confirmación `Respuesta XAMPP [200]: {"status":"ok","dispositivo_id":4}`.
 
-![Figura 2. Monitor Serial de Arduino IDE](img/etapa4/fig02_monitor_serial.png)
+<img width="2048" height="1280" alt="fig02_monitor_serial" src="https://github.com/user-attachments/assets/8d2224e4-56c7-449e-8d84-712d478346a6" />
+
 
 *Figura 2. Monitor Serial de Arduino IDE (115200 baudios, COM3) evidenciando los payloads JSON consecutivos enviados por el ESP32 y la confirmación HTTP 200 OK del servidor XAMPP.*
 
@@ -44,11 +46,13 @@ En la Figura 2 mostramos la ejecución real del ESP32 conectado a 115200 baudios
 
 ### 1.3 Evidencia de cierre del pipeline
 
-![Figura 3. Tabla sensor_pulso_spo2 en phpMyAdmin](img/etapa4/fig03_tabla_sensor_pulso_spo2.png)
+<img width="1310" height="1160" alt="fig03_tabla_sensor_pulso_spo2" src="https://github.com/user-attachments/assets/1ef52477-3775-464b-b573-89eb3a9ff4a8" />
+
 
 *Figura 3. Persistencia continua de lecturas biométricas registrada en la tabla `sensor_pulso_spo2` dentro del esquema `reto_iot` (gestor phpMyAdmin), correspondiente al nodo físico ID 4 (ESP32-REAL-001) durante el periodo comprendido entre las 12:30:26 y 12:31:45 hrs del 3 de diciembre de 2026.*
 
-![Figura 4. Tabla alarma en phpMyAdmin](img/etapa4/fig04_tabla_alarma.png)
+<img width="1401" height="1167" alt="fig04_tabla_alarma" src="https://github.com/user-attachments/assets/f1decf8e-f8cb-4bed-a0ff-a93cc98a5610" />
+
 
 *Figura 4. Registro histórico de transgresiones de umbral almacenadas en la entidad `alarma` dentro de la base de datos `reto_iot` (gestor phpMyAdmin) asociadas al nodo físico ID 4 (ESP32-REAL-001), contemplando notificaciones por SpO2 bajo (< 92%), Pulso alto (> 100 lpm) e inestabilidad por Pulso bajo (< 60 lpm).*
 
@@ -60,7 +64,8 @@ En la Figura 2 mostramos la ejecución real del ESP32 conectado a 115200 baudios
 
 Desarrollamos una interfaz humano-máquina (HMI) web personalizada en PHP y Chart.js (`dashboard.php?disp=4`) conectada directamente a nuestra base de datos `reto_iot`. La interfaz presenta seis tarjetas de indicadores en la parte superior, una gráfica central de tendencia histórica en tiempo real para Pulso (lpm) y SpO₂ (%), un selector de dispositivo en la esquina superior derecha (ID 4 — ESP32-REAL-001 (real)) y una tabla inferior dedicada a las alarmas abiertas.
 
-![Figura 5. Dashboard HMI](img/etapa4/fig05_dashboard_hmi.png)
+<img width="2048" height="1280" alt="fig05_dashboard_hmi" src="https://github.com/user-attachments/assets/b084d4a6-7add-4977-a4a6-1566189eb0d5" />
+
 
 *Figura 5. Interfaz web HMI (`localhost/reto_iot/dashboard.php?disp=4`) operando en tiempo real con el dispositivo físico ID 4 — ESP32-REAL-001 (real), mostrando los seis indicadores etiquetados, la gráfica histórica y la sección de alarmas abiertas.*
 
@@ -240,11 +245,13 @@ echo json_encode(["status" => "ok", "dispositivo_id" => $disp_id]);
 
 ### 2.4 Evidencia de notificación real (Telegram) y alarma en Dashboard
 
-![Figura 6. Alarmas abiertas en el dashboard](img/etapa4/fig06_alarmas_abiertas.png)
+<img width="2048" height="1054" alt="fig06_alarmas_abiertas" src="https://github.com/user-attachments/assets/4d273ccd-be26-42c1-95be-0831498bdb9d" />
+
 
 *Figura 6. Muestra de la sección de Alarmas Abiertas dentro del dashboard web HMI, donde se constatan 32 incidencias activas almacenadas (identificadores 4 al 35) por concepto de SpO₂ bajo (< 92%), Pulso alto (> 100 lpm) e inestabilidad por Pulso bajo (< 60 lpm).*
 
-<img src="img/etapa4/fig07_notificacion_telegram.png" alt="Figura 7. Notificaciones de Telegram" width="480">
+<img width="1170" height="702" alt="fig07_notificacion_telegram" src="https://github.com/user-attachments/assets/2deea87b-b101-4c12-a50a-34404ac660b2" />
+
 
 *Figura 7. Mensajes de alerta transmitidos instantáneamente por el bot @MonitorIotDani_bot en Telegram al colocar la extremidad sobre la superficie óptica (saturación en 89%) y al pausar la lectura corporal.*
 
@@ -262,7 +269,7 @@ Para ello, montamos las conexiones sobre una protoboard encajada a medida dentro
 
 | | |
 |---|---|
-| ![Figura 8a. Protoboard, ESP32 y cableado I2C](img/etapa4/fig08a_ensamblaje_interno_izq.png) | ![Figura 8b. Compartimento de batería, cargador y elevador](img/etapa4/fig08b_ensamblaje_interno_der.png) |
+<img width="960" height="1280" alt="fig08a_ensamblaje_interno_izq" src="https://github.com/user-attachments/assets/8cedb5b9-5ac7-43e1-a493-45f8af76cf11" />
 
 *Figura 8. Ensamblaje interno del prototipo físico LATIVO: a la izquierda, fijación de la protoboard, ESP32 y ruteo contenido del cableado I2C; a la derecha, compartimento inferior con separadores para la batería LiPo, módulo cargador y elevador MT 3608.*
 
@@ -279,7 +286,8 @@ Para independizar el wearable de la computadora portátil y permitir pruebas en 
 
 ### 3.4 Fotografía de la fuente de energía portable conectada
 
-<img src="img/etapa4/fig09_prototipo_autonomo.png" alt="Figura 9. Prototipo funcionando con alimentación autónoma" width="420">
+<img width="1200" height="1600" alt="fig09_prototipo_autonomo" src="https://github.com/user-attachments/assets/dfad842d-06d2-4322-aa23-4d089c723dd9" />
+
 
 *Figura 9. Dispositivo portátil ensamblado funcionando en modo independiente mediante el sistema de alimentación autónoma (batería LiPo, cargador TP4056 y convertidor Boost MT3608) suministrando energía al ESP32 por su puerto USB, evidenciando el envío continuo de datos inalámbricos y sensado activo sin depender de conexión física a la computadora.*
 
@@ -287,7 +295,8 @@ Para independizar el wearable de la computadora portátil y permitir pruebas en 
 
 El sensor óptico MAX30102 requiere mantener contacto estable con la yema del dedo o la piel, evitando presión excesiva que restringa la circulación y bloqueando luz ambiental directa que genere ruido en los canales rojo e infrarrojo. Construimos una carcasa rígida impresa en 3D en tres piezas modulares (base de carcasa, separador interno de batería y tapa ventilada) junto con una correa elástica que envuelve el cuerpo del prototipo para sujetarlo en la mano o antebrazo. La tapa superior incorpora ranuras de ventilación para disipar el calor interno del ESP32 y la etapa de potencia, mientras que el acceso lateral permite apoyar la yema del dedo de forma directa y estable sobre el sensor óptico MAX30102 sin ejercer presión excesiva, reduciendo la entrada de luz ambiental parásita y manteniendo la comodidad del usuario durante la toma de lecturas.
 
-<img src="img/etapa4/fig10_carcasa_exterior.png" alt="Figura 10. Carcasa impresa en 3D" width="520">
+<img width="1600" height="1200" alt="fig10_carcasa_exterior" src="https://github.com/user-attachments/assets/9848d5d1-6391-4797-a695-391668219834" />
+
 
 *Figura 10. Vista exterior de la carcasa impresa en 3D ensamblada del prototipo LATIVO, mostrando la tapa ventilada, la correa elástica de sujeción y la zona de contacto para el sensor óptico MAX30102.*
 
@@ -302,7 +311,8 @@ Diseñamos el modelo tridimensional de la carcasa considerando las dimensiones d
 | **Material / método de fabricación** | Impresión 3D FDM en filamento PLA (Elegoo PLA) (base de carcasa, separador interno de batería y tapa ventilada). |
 | **Aberturas y detalles ergonómicos** | Ranuras superiores de ventilación, acceso lateral para apoyo del dedo en el MAX30102, paso de cable USB en lazo para alimentación, compartimento inferior con separadores internos y sujeción para correa elástica. |
 
-![Figura 11. Diseño 3D de la carcasa](img/etapa4/fig11_diseno_3d.png)
+<img width="1600" height="900" alt="fig11_diseno_3d" src="https://github.com/user-attachments/assets/237ba06c-b350-456c-85b6-267744bfd0e1" />
+
 
 *Figura 11. Diseño tridimensional de la carcasa modular del prototipo LATIVO (base, separador interno de batería y tapa ventilada), mostrando geometría, alojamiento de componentes y preparación para impresión 3D.*
 
@@ -318,7 +328,8 @@ Realizamos una prueba práctica colocando el prototipo ensamblado en un integran
 | **Comodidad, peso y ajuste** | Peso ligero y ajuste firme mediante la correa elástica sin bordes filosos ni tirones de cables gracias al ruteo interno; el volumen aún es perceptible por albergar la protoboard completa. |
 | **Observaciones / ajustes futuros** | Migrar la electrónica a una placa PCB dedicada para reducir grosor y peso de la carcasa, mejorar el contacto óptico ergonómico en muñeca e integrar un sensor infrarrojo de temperatura cutánea. |
 
-<img src="img/etapa4/fig12_prueba_de_uso.png" alt="Figura 12. Prueba de uso" width="420">
+<img width="1200" height="1600" alt="fig12_prueba_de_uso" src="https://github.com/user-attachments/assets/64dd2550-e86e-45ec-918d-c245dfbd8711" />
+
 
 *Figura 12. Prueba práctica de uso y comodidad del prototipo ensamblado LATIVO realizada por un integrante del Equipo 07 en operación autónoma.*
 
@@ -344,7 +355,7 @@ La siguiente tabla resume las conexiones eléctricas reales que implementamos en
 
 La vista en protoboard reproduce fielmente el armado físico utilizado durante el desarrollo, facilitando la verificación visual del ruteo de alimentación de 3.3 V, tierras comunes y bus I2C compartido.
 
-![Figura 13. Vista Protoboard](img/etapa4/fig13_vista_protoboard.png)
+<img width="1600" height="1200" alt="fig13_vista_protoboard" src="https://github.com/user-attachments/assets/1e931e10-d9a9-40f3-b6a2-4c97a6f85005" />
 
 *Figura 13. Vista Protoboard del circuito electrónico del prototipo wearable LATIVO (ESP32 Dev Module, MAX30102, MPU6050 sobre bus I2C compartido y etapa de alimentación portable).*
 
@@ -352,7 +363,8 @@ La vista en protoboard reproduce fielmente el armado físico utilizado durante e
 
 El diagrama esquemático formaliza las conexiones lógicas y de potencia entre el microcontrolador, los sensores I2C y la etapa de energía, permitiendo auditar polaridades, etiquetas de red (VCC, GND, SDA, SCL) y pines asignados.
 
-![Figura 14. Diagrama esquemático](img/etapa4/fig14_esquematico.png)
+<img width="2048" height="1331" alt="fig14_esquematico" src="https://github.com/user-attachments/assets/5885aa0e-694b-4c51-a55e-ea4bb7b391b1" />
+
 
 *Figura 14. Diagrama esquemático general del prototipo biométrico y de movimiento del Equipo 07, detallando buses de alimentación (3V3, 5V, GND) y líneas I2C (GPIO 21/SDA y GPIO 22/SCL).*
 
@@ -360,7 +372,8 @@ El diagrama esquemático formaliza las conexiones lógicas y de potencia entre e
 
 Como proyección hacia un producto compacto y confiable, diseñamos una propuesta de placa de circuito impreso (PCB) integrando el ESP32, los encabezados o huellas de los módulos MAX30102 y MPU6050, y los bornes de alimentación. Esta migración eliminaría los cables puente, reduciría drásticamente el volumen del wearable y mejoraría la inmunidad mecánica frente a vibraciones o caídas.
 
-![Figura 15. Propuesta de PCB](img/etapa4/fig15_pcb.png)
+<img width="2048" height="1489" alt="fig15_pcb" src="https://github.com/user-attachments/assets/db954aca-be8f-4b3a-a4ab-45386da257d6" />
+
 
 *Figura 15. Propuesta de diseño de placa de circuito impreso (PCB) para una futura versión compacta del prototipo LATIVO, eliminando protoboard y cables jumper.*
 
